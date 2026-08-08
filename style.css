@@ -1,0 +1,246 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    background:linear-gradient(
+        -45deg,
+        #0f172a,
+        #1e3a8a,
+        #6d28d9,
+        #0ea5e9
+    );
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+}
+
+/* Animated Background */
+@keyframes gradientBG{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Floating Glow Circles */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+    animation:float 10s ease-in-out infinite;
+}
+
+body::before{
+    width:250px;
+    height:250px;
+    background:#3b82f6;
+    top:8%;
+    left:8%;
+}
+
+body::after{
+    width:320px;
+    height:320px;
+    background:#9333ea;
+    bottom:5%;
+    right:8%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-40px);
+    }
+}
+
+/* Game Card */
+.container{
+    position:relative;
+    z-index:2;
+    width:520px;
+    padding:35px;
+    text-align:center;
+    border-radius:25px;
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.35);
+}
+
+/* Title */
+
+h1{
+    font-size:2.6rem;
+    margin-bottom:20px;
+    color:#fff;
+    text-shadow:
+    0 0 12px #60a5fa,
+    0 0 20px #2563eb;
+}
+
+/* Hangman Box */
+
+#hangman{
+    background:rgba(0,0,0,.35);
+    border-radius:15px;
+    padding:15px;
+    margin:20px 0;
+}
+
+pre{
+    color:#4ade80;
+    font-size:18px;
+}
+
+/* Word */
+
+#word{
+    font-size:2rem;
+    letter-spacing:10px;
+    margin:20px 0;
+}
+
+/* Hearts */
+
+#lives{
+    font-size:28px;
+}
+
+/* Input */
+
+input{
+    width:75px;
+    height:60px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    text-align:center;
+    font-size:28px;
+    margin-top:20px;
+    background:white;
+}
+
+/* Buttons */
+
+button{
+    margin:12px 8px;
+    padding:12px 28px;
+
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    transform:translateY(-4px) scale(1.05);
+
+    box-shadow:
+    0 0 15px #60a5fa,
+    0 0 30px #7c3aed;
+}
+
+button:active{
+
+    transform:scale(.95);
+
+}
+
+/* Used Letters */
+
+#usedLetters{
+
+    margin-top:20px;
+    color:#dbeafe;
+
+}
+
+/* Messages */
+
+#message{
+
+    margin-top:20px;
+    min-height:35px;
+    font-size:24px;
+    font-weight:bold;
+
+}
+
+/* Footer */
+
+.footer{
+
+    margin-top:25px;
+    color:#cbd5e1;
+    font-size:14px;
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.container{
+
+    width:90%;
+    padding:25px;
+
+}
+
+h1{
+
+    font-size:2rem;
+
+}
+
+#word{
+
+    font-size:1.5rem;
+    letter-spacing:6px;
+
+}
+
+button{
+
+    width:100%;
+    margin-top:10px;
+
+}
+
+}
